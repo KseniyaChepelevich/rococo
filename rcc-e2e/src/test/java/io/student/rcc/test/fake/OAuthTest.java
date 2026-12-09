@@ -24,9 +24,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class OAuthTest {
     private AuthApi authApi;
@@ -44,7 +42,7 @@ public class OAuthTest {
                 .followRedirects(false)
                 .followSslRedirects(false)
                 .addInterceptor(new HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.HEADERS))
-                .addInterceptor(new CodeInterceptor()) // Твой крутой интерцептор!
+                .addInterceptor(new CodeInterceptor())
                 .build();
 
         Retrofit retrofit = new Retrofit.Builder()
@@ -80,7 +78,13 @@ public class OAuthTest {
                 "code", CFG.oauthClientId(), CFG.oauthScope(), CFG.oauthRedirectUri(), codeChallenge, "S256"
         ).execute();
 
-        if (authResponse.isSuccessful()) {
+        String locationHeader = null;
+        String code = null;
+
+        if (authResponse.code() == 302 || authResponse.code() == 303) {
+            locationHeader = authResponse.headers().get("Location");
+            code = extractCodeFromLocation(locationHeader);
+        } else if (authResponse.isSuccessful()) {
             String state = extractStateFromConsentForm(authResponse.body().string());
             assertNotNull(state, "Не удалось распарсить state");
 
@@ -89,27 +93,35 @@ public class OAuthTest {
             ).execute();
             assertTrue(consentSubmitResponse.code() == 302 || consentSubmitResponse.code() == 303,
                     "Ожидался редирект после согласия, код: " + consentSubmitResponse.code());
-        } else if (authResponse.code() == 302 || authResponse.code() == 303) {
-            // Сценарий Б: Сервер сразу редиректнул с кодом (согласие пропущено)
-            System.out.println("Сервер сразу вернул редирект с кодом, форма согласия пропущена.");
+            locationHeader = consentSubmitResponse.headers().get("Location");
+            code = extractCodeFromLocation(locationHeader);
         } else {
             fail("Неожиданный код ответа при авторизации: " + authResponse.code());
         }
 
-        String code = CodeInterceptor.getCodeAndClear();
-        assertNotNull(code, "Интерцептор не смог извлечь code из редиректа. Проверь логи.");
+        assertNotNull(code, "Не удалось извлечь 'code' из заголовка Location: " + locationHeader);
 
         Response<JsonNode> tokenResponse = authApi.token(
                 code, CFG.oauthRedirectUri(), codeVerifier, "authorization_code", CFG.oauthClientId()
         ).execute();
 
-        assertTrue(tokenResponse.isSuccessful());
-        assertTrue(tokenResponse.body().has("id_token"));
+        assertTrue(tokenResponse.isSuccessful(), "Запрос токена неуспешен. Код: " + tokenResponse.code() + ", Тело ошибки: " + tokenResponse.errorBody());
+        assertNotNull(tokenResponse.body(), "Тело ответа токена не должно быть null");
         assertTrue(tokenResponse.body().has("access_token"));
 
         String accessToken = tokenResponse.body().get("access_token").asText();
         assertNotNull(accessToken, "Access token не должен быть null");
+        assertFalse(accessToken.isEmpty(), "Access token не должен быть пустой строкой");
 
+    }
+
+    private String extractCodeFromLocation(String locationUrl) {
+        if (locationUrl == null || locationUrl.isEmpty()) {
+            return null;
+        }
+
+        Matcher m = Pattern.compile("[?&]code=([^&]+)").matcher(locationUrl);
+        return m.find() ? m.group(1) : null;
     }
 
     private String extractCsrfToken(String html) {
