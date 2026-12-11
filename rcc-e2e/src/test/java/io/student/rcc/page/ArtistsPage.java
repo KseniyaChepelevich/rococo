@@ -4,6 +4,7 @@ import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import io.student.rcc.page.component.ItemCard;
+import jakarta.annotation.Nonnull;
 
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
@@ -31,6 +32,7 @@ public class ArtistsPage extends BasePage {
 
 
     @Step("Проверка отображения контента странице Художники")
+    @Nonnull
     public ArtistsPage checkPageContent() {
         pageHeader.shouldBe(visible);
         addArtistButton.shouldBe(visible);
@@ -40,12 +42,14 @@ public class ArtistsPage extends BasePage {
     }
 
     @Step("Нажать на кнопку 'Добавить художника'")
+    @Nonnull
     public ArtistsPage clickAddArtistButton() {
         addArtistButton.click();
         return this;
     }
 
     @Step("Проверка отображения модального окна добавления художника")
+    @Nonnull
     public ArtistsPage checkModalFormAddArtist() {
         modalFormHeader.shouldBe(visible);
         modalFormAddArtist.shouldBe(visible);
@@ -53,6 +57,7 @@ public class ArtistsPage extends BasePage {
     }
 
     @Step("Закрыть модальное окно добавления художника")
+    @Nonnull
     public ArtistsPage closeModalFormAddArtist() {
         closeModalButton.click();
         return this;
@@ -60,6 +65,7 @@ public class ArtistsPage extends BasePage {
 
 
     @Step("Ввести имя художника: '{artistName}'")
+    @Nonnull
     public ArtistsPage artistNameInput(String artistName) {
         artistNameInput.clear();
         artistNameInput.setValue(artistName);
@@ -67,6 +73,7 @@ public class ArtistsPage extends BasePage {
     }
 
     @Step("Ввести имя художника: '{artistName}'")
+    @Nonnull
     public ArtistsPage biographyInput(String biography) {
         biographyInput.clear();
         biographyInput.setValue(biography);
@@ -74,12 +81,14 @@ public class ArtistsPage extends BasePage {
     }
 
     @Step("Добавить изображение для художника")
+    @Nonnull
     public ArtistsPage addAvatarFile() {
         chooseArtistPhotoInput.uploadFromClasspath("files/avatar.jpg");
         return this;
     }
 
     @Step("Нажать на кнопку 'Добавить' модальном окне")
+    @Nonnull
     public ArtistsPage clickAddButton() {
         addModalButton.click();
         return this;

@@ -10,6 +10,7 @@ import io.student.rcc.jupiter.extension.UserExtension;
 import io.student.rcc.model.api.UserJson;
 import io.student.rcc.page.MainPage;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
@@ -32,6 +33,7 @@ public class LoginTest {
 
     @User
     @Test
+    @DisplayName("Успешная авторизация")
     void mainPageShouldBeDisplayedAfterSuccessLogin(UserJson user) {
         MainPage mainPage = Selenide.open(CFG.frontUrl(), MainPage.class);
         mainPage
@@ -44,6 +46,7 @@ public class LoginTest {
     }
 
     @Test
+    @DisplayName("Авторизация с невалидными данными")
     void userShouldStayOnLoginPageAfterLoginWithBadCredentials() {
         String username = generateRandomLogin();
         String pass = generateRandomPassword();

@@ -4,6 +4,7 @@ import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import io.student.rcc.page.component.ItemCard;
+import jakarta.annotation.Nonnull;
 
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
@@ -40,6 +41,7 @@ public class PaintingsPage extends BasePage {
     }
 
     @Step("Проверить отображение контента на странице картин")
+    @Nonnull
     public PaintingsPage checkPageContent() {
         pageHeader.shouldBe(visible);
         addPaintingButton.shouldBe(visible);
@@ -49,18 +51,21 @@ public class PaintingsPage extends BasePage {
     }
 
     @Step("Нажать кнопку 'Добавить картину'")
+    @Nonnull
     public PaintingsPage clickAddPaintingButton() {
         addPaintingButton.click();
         return this;
     }
 
     @Step("Проверить отображение модального окна добавления картины")
+    @Nonnull
     public PaintingsPage checkModalFormAddPainting() {
         modalFormAddPainting.shouldBe(visible);
         return this;
     }
 
     @Step("Нажать кнопку 'Закрыть' в модальном окне картины")
+    @Nonnull
     public PaintingsPage closeModalFormAddPainting() {
         closeModalButton.click();
         return this;
@@ -68,6 +73,7 @@ public class PaintingsPage extends BasePage {
 
 
     @Step("Ввести название картины: '{title}'")
+    @Nonnull
     public PaintingsPage titleInput(String title) {
         paintingTitleInput.clear();
         paintingTitleInput.setValue(title);
@@ -76,18 +82,21 @@ public class PaintingsPage extends BasePage {
 
 
     @Step("Выбрать художника: '{artist}'")
+    @Nonnull
     public PaintingsPage selectArtist(String artist) {
         selectArtist.selectOption(artist);
         return this;
     }
 
     @Step("Выбрать музей: '{museum}'")
+    @Nonnull
     public PaintingsPage selectMuseum(String museum) {
         selectMuseum.selectOption(museum);
         return this;
     }
 
     @Step("Ввести описание картины: '{description}'")
+    @Nonnull
     public PaintingsPage descriptionInput(String description) {
         descriptionInput.clear();
         descriptionInput.setValue(description);
@@ -95,12 +104,14 @@ public class PaintingsPage extends BasePage {
     }
 
     @Step("Добавить изображение для картины")
+    @Nonnull
     public PaintingsPage addAvatarFile() {
         choosePaintingPhotoInput.uploadFromClasspath("files/avatar.jpg");
         return this;
     }
 
     @Step("Нажать на кнопку 'Добавить' в модальном окне")
+    @Nonnull
     public PaintingsPage clickAddButton() {
         addModalButton.click();
         return this;

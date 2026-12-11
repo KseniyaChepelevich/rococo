@@ -6,6 +6,7 @@ import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 import io.student.rcc.page.component.ItemCard;
 import io.student.rcc.page.component.Toast;
+import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
 import org.openqa.selenium.Keys;
 
@@ -46,6 +47,7 @@ public class MuseumsPage extends BasePage {
     }
 
     @Step("Проверить отображение содержимого страницы музеев")
+    @Nonnull
     public MuseumsPage checkPageContent() {
         pageHeader.shouldBe(visible)
                 .shouldHave(text("Музеи"));
@@ -54,18 +56,21 @@ public class MuseumsPage extends BasePage {
     }
 
     @Step("Нажать кнопку 'Добавить музей'")
+    @Nonnull
     public MuseumsPage clickAddMuseumButton() {
         addMuseumButton.click();
         return this;
     }
 
     @Step("Проверить отображение модального окна добавления музея")
+    @Nonnull
     public MuseumsPage checkModalFormAddMuseum() {
         modalFormAddMuseum.shouldBe(visible);
         return this;
     }
 
     @Step("Нажать кнопку 'Закрыть' в модальном окне музея")
+    @Nonnull
     public MuseumsPage closeModalFormAddAMuseum() {
         closeModalButton.click();
         return this;
@@ -73,6 +78,7 @@ public class MuseumsPage extends BasePage {
 
 
     @Step("Ввести название музея: '{title}'")
+    @Nonnull
     public MuseumsPage titleInput(String title) {
         museumTitleInput.clear();
         museumTitleInput.setValue(title);
@@ -80,6 +86,7 @@ public class MuseumsPage extends BasePage {
     }
 
     @Step("Ввести описание музея: '{description}'")
+    @Nonnull
     public MuseumsPage descriptionInput(String description) {
         descriptionInput.clear();
         descriptionInput.setValue(description);
@@ -87,6 +94,7 @@ public class MuseumsPage extends BasePage {
     }
 
     @Step("Выбрать страну: '{country}'")
+    @Nonnull
     public MuseumsPage selectCountry(String country) {
         countersSelect.first().click();
 
@@ -105,6 +113,7 @@ public class MuseumsPage extends BasePage {
     }
 
     @Step("Ввести город: '{city}'")
+    @Nonnull
     public MuseumsPage cityInput(String city) {
         cityInput.clear();
         cityInput.setValue(city);
@@ -112,18 +121,21 @@ public class MuseumsPage extends BasePage {
     }
 
     @Step("Добавить изображение для музея")
+    @Nonnull
     public MuseumsPage addMuseumPicture(File picture) {
         chooseMuseumPhotoInput.uploadFile(picture);
         return this;
     }
 
     @Step("Нажать на кнопку 'Добавить' в модальном окне")
+    @Nonnull
     public MuseumsPage clickAddButton() {
         addModalButton.click();
         return this;
     }
 
     @Step("Нажать на кнопку 'Сохранить' в модальном окне")
+    @Nonnull
     public MuseumsPage clickSaveButton() {
         saveButton.click();
         return this;
@@ -131,6 +143,7 @@ public class MuseumsPage extends BasePage {
 
 
     @Step("Открыть карточку музея с названием '{title}'")
+    @Nonnull
     public MuseumsPage openMuseumCard(String title) {
         museumsNames.find(partialText(title))
                 .shouldBe(visible)
@@ -139,6 +152,7 @@ public class MuseumsPage extends BasePage {
     }
 
     @Step("Найти карточку музея по названию")
+    @Nonnull
     public MuseumsPage findMuseumCardByTitle(String title) {
         museumsNames.find(partialText(title))
                 .shouldBe(visible);
@@ -146,18 +160,21 @@ public class MuseumsPage extends BasePage {
     }
 
     @Step("Нажать на кнопку 'Редактировать'")
+    @Nonnull
     public MuseumsPage clickEditMuseum() {
         editMuseumButton.click();
         return this;
     }
 
     @Step("Проверить, что карточка музея открыта для редактирования")
+    @Nonnull
     public MuseumsPage checkEditMuseumCardIsOpen() {
         editMuseumCartTitle.shouldBe(visible);
         return this;
     }
 
     @Step("Проверка, что попап об обновлении музея показан")
+    @Nonnull
     public MuseumsPage checkToastUpdateIsDisplayed() {
         toast
                 .shouldBeVisible()
@@ -166,18 +183,21 @@ public class MuseumsPage extends BasePage {
     }
 
     @Step("Нажать на кнопку \"Закрыть\" на попапе")
+    @Nonnull
     public MuseumsPage clickCloseToastButton() {
         toast.close();
         return this;
     }
 
     @Step("Проверка, что музей был отредактирован")
+    @Nonnull
     public void checkMuseumWasEdited(String title, String country, String city, @Nullable String description) {
         checkMuseumCardIsOpen(title, country, city, description);
 
     }
 
     @Step("Проверка что музей '{title}' присутствует в списке")
+    @Nonnull
     public void checkMuseumPresentInTheList(String title, String country, String city, @Nullable String description) {
         search()
                 .executeSearch(title, Selenide.page(MuseumsPage.class))
@@ -187,6 +207,7 @@ public class MuseumsPage extends BasePage {
     }
 
     @Step("Проверка, что музей был отредактирован")
+    @Nonnull
     public void checkMuseumCardIsOpen(String title, String country, String city, @Nullable String description) {
         card().shouldBeVisible()
                 .shouldHaveTitle(title)
@@ -199,42 +220,49 @@ public class MuseumsPage extends BasePage {
     }
 
     @Step("Проверить, отображения ошибки минимальной длины под полем 'Название музея' отображается")
+    @Nonnull
     public MuseumsPage checkMinimumLengthErrorUnderTheTitleMuseumField() {
         errorUnderTheTitleMuseumField.shouldBe(visible).shouldHave(text("Название не может быть короче 3 символов"));
         return this;
     }
 
     @Step("Проверить, отображения ошибки максимальной длины под полем 'Название музея' отображается")
+    @Nonnull
     public MuseumsPage checkMaximumLengthErrorUnderTheTitleMuseumField() {
         errorUnderTheTitleMuseumField.shouldBe(visible).shouldHave(text("Название не может быть длиннее 255 символов"));
         return this;
     }
 
     @Step("Проверить, отображения ошибки минимальной длины под полем 'Город' отображается")
+    @Nonnull
     public MuseumsPage checkMinimumLengthErrorUnderTheCityMuseumField() {
         errorUnderTheCityMuseumField.shouldBe(visible).shouldHave(text("Город не может быть короче 3 символов"));
         return this;
     }
 
     @Step("Проверить, отображения ошибки максимальной длины под полем 'Город' отображается")
+    @Nonnull
     public MuseumsPage checkMaximumLengthErrorUnderTheCityMuseumField() {
         errorUnderTheCityMuseumField.shouldBe(visible).shouldHave(text("Город не может быть длиннее 255 символов"));
         return this;
     }
 
     @Step("Проверить, отображения ошибки минимальной длины под полем 'О музее' отображается")
+    @Nonnull
     public MuseumsPage checkMinimumLengthErrorUnderTheDescriptionMuseumField() {
         errorUnderTheDescriptionMuseumField.shouldBe(visible).shouldHave(text("Описание не может быть короче 10 символов"));
         return this;
     }
 
     @Step("Проверить, отображения ошибки максимальной длины под полем 'О музее' отображается")
+    @Nonnull
     public MuseumsPage checkMaximumLengthErrorUnderTheDescriptionMuseumField() {
         errorUnderTheDescriptionMuseumField.shouldBe(visible).shouldHave(text("Описание не может быть длиннее 1000 символов"));
         return this;
     }
 
     @Step("Добавить музей")
+    @Nonnull
     public MuseumsPage addMuseum(String title,
                                  String description,
                                  String country,
@@ -254,6 +282,7 @@ public class MuseumsPage extends BasePage {
     }
 
     @Step("Проверить всплывающее сообщение о создании музея")
+    @Nonnull
     public MuseumsPage checkToastAdd() {
         toast().shouldBeVisible().shouldContainMessage("Добавлен музей");
         toast().close();

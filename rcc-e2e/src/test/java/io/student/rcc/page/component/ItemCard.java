@@ -2,6 +2,7 @@ package io.student.rcc.page.component;
 
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
+import jakarta.annotation.Nonnull;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
@@ -36,14 +37,15 @@ public class ItemCard {
     }
 
     @Step("Проверить базовое отображение карточки (заголовок, изображение и описание)")
+    @Nonnull
     public ItemCard shouldBeVisible() {
         title.shouldBe(visible);
-//        image.shouldBe(visible);
         description.shouldBe(visible);
         return this;
     }
 
     @Step("Нажать кнопку 'Редактировать' на карточке")
+    @Nonnull
     public ItemCard clickEditButton() {
         editButton().shouldBe(visible).click();
         return this;
@@ -51,18 +53,21 @@ public class ItemCard {
 
 
     @Step("Проверить, что заголовок карточки содержит текст: '{expectedTitle}'")
+    @Nonnull
     public ItemCard shouldHaveTitle(String expectedTitle) {
         title.shouldHave(text(expectedTitle));
         return this;
     }
 
     @Step("Проверить, что описание карточки содержит текст: '{expectedDescription}'")
+    @Nonnull
     public ItemCard shouldHaveDescription(String expectedDescription) {
         description.shouldHave(text(expectedDescription));
         return this;
     }
 
     @Step("Проверить, что адрес музея содержит текст: '{expectedAddress}'")
+    @Nonnull
     public ItemCard shouldHaveAddress(String expectedAddress) {
         address.shouldBe(visible);
         address.shouldHave(text(expectedAddress));
@@ -70,6 +75,7 @@ public class ItemCard {
     }
 
     @Step("Проверить, что доп. информация о картине содержит текст: '{expectedMeta}'")
+    @Nonnull
     public ItemCard shouldHaveMetaInfo(String expectedMeta) {
         metaInfo.shouldBe(visible);
         metaInfo.shouldHave(text(expectedMeta));
