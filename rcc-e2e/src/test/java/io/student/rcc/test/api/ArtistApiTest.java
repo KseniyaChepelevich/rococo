@@ -30,7 +30,7 @@ public class ArtistApiTest {
     void shouldReturnNonEmptyListArtists(ArtistJson artist) {
         List<ArtistJson> artists = artistClient.findByName(artist.name());
         assertNotNull(artists);
-        assertTrue(artists.stream().anyMatch(a -> a.name().equals("Алексей Рубенштейн")));
+        assertTrue(artists.stream().anyMatch(a -> a.name().equals(artist.name())));
     }
 
     @Test
