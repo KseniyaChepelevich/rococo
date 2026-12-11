@@ -8,7 +8,10 @@ import io.student.rcc.service.impl.MuseumDbClient;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class
 
@@ -32,7 +35,9 @@ SimpleTest {
                 new MuseumJson(null, "Санкт-Петербург", "Третьяковская галлерея", "Самый лушчий музей РФ", "src\\test\\resources\\files\\luvr.jpg",
                         new CountryJson(null, "Россия"))
         );
+        UUID museumId = museumJson.id();
         System.out.println(museumJson);
         museumDbClient.delete(museumJson);
+        assertTrue(museumDbClient.findById(museumId).isEmpty());
     }
 }
